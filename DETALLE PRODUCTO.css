@@ -1,0 +1,151 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f4f9f4;
+    color: #333;
+  }
+  
+  header {
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  header h1 {
+    color: green;
+  }
+  
+  nav a {
+    margin: 0 10px;
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  
+  .detalle-producto {
+    display: flex;
+    padding: 30px;
+    gap: 40px;
+  }
+  
+  .galeria-imagenes {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .miniaturas img {
+    width: 60px;
+    margin: 5px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  
+  .imagen-principal img {
+    width: 400px;
+    border-radius: 20px;
+  }
+  
+  .info-producto {
+    max-width: 500px;
+  }
+  
+  .precio {
+    font-size: 1.5em;
+    color: green;
+  }
+  
+  .antes {
+    text-decoration: line-through;
+    color: #888;
+    margin-right: 10px;
+  }
+  
+  .descripcion-corta {
+    margin: 10px 0;
+  }
+  
+  .cantidad-carrito {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  
+  .cantidad-carrito input {
+    width: 60px;
+    padding: 5px;
+  }
+  
+  .btn-agregar {
+    background: green;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+  
+  .beneficios p {
+    margin-top: 10px;
+    color: #555;
+  }
+  
+  .descripcion-completa, .productos-relacionados, .testimonios, .newsletter {
+    padding: 30px;
+    background: #fff;
+    margin-top: 20px;
+    border-radius: 15px;
+  }
+  
+  .grid-productos {
+    display: flex;
+    gap: 20px;
+  }
+  
+  .grid-productos .producto {
+    background: #f0f0f0;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  
+  .testimonios .comentario {
+    background: #f4f4f4;
+    margin: 10px 0;
+    padding: 15px;
+    border-left: 4px solid green;
+    border-radius: 10px;
+  }
+  
+  .newsletter form {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  
+  .newsletter input {
+    padding: 10px;
+    flex: 1;
+  }
+  
+  .newsletter button {
+    background: green;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+  
+  footer {
+    background: #144c2f;
+    color: #fff;
+    padding: 15px;
+    text-align: center;
+  }
+  

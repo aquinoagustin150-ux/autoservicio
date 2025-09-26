@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTOSERVICIO LILY - PERFUMES</title>
+    <link rel="icon" href="logo del negocio.png" type="image/png">
+</head>
+<body>
+    <div style="width: 100%; background-color: #c62828; padding: 20px 0;">
+  <div style="display: flex; align-items: center; justify-content: center; gap: 15px;">
+    <img src="perfumes.png" "perfumes" style="height: 60px;">
+    <h1 style="color: rgb(255, 255, 255); margin: 0;">Perfumes</h1>
+  </div>
+</div>
+    <img src="fondo perfume.png" alt="lo principal" style="height: 121vh; width: 50vw; object-fit: cover; float: left; margin: 0;">
+
+<div style="margin-left: 50vw; padding: 40px;">
+    
+<style>
+    table, th, td{
+        border: 1px solid black;
+    }
+
+</style>
+
+<center>
+  <button onclick="mostrarTabla()">Mostrar/Ocultar lista de Perfumes</button>
+</center>
+
+<center style="margin-top: 20px;">
+  <label for="verduraSelect">Elegí una verdura:</label>
+  <select id="verduraSelect">
+    <option value="">-- Seleccionar --</option>
+    <option value="Tomate - $4.000">Tomate</option>
+    <option value="Tomate perita - $3.000">Tomate perita</option>
+    <option value="Morron rojo - $3.800">Morron rojo</option>
+    <option value="Morron verde - $3.500">Morron verde</option>
+    <option value="Ajo - $1.000 c/u">Ajo</option>
+    <option value="Cebolla morada - $2.500">Cebolla morada</option>
+    <option value="Cebolla blanca - $2.500">Cebolla blanca</option>
+    <option value="Pepino - $2.800">Pepino</option>
+    
+  </select>
+
+  <br><br>
+
+  <button onclick="enviarWhatsApp()">Enviar por WhatsApp</button>
+</center>
+
+<div id="tablaVerduras" style="display: none;">
+  <center>
+    <table>
+        <tr>
+            <th>Perfumes</th>
+            <th>Precios</th>
+            
+            
+        </tr>
+        <tr>
+            <td>Tomate</td>
+            <td> $4.000</td>
+            
+        </tr>
+        <tr>
+            <td>Tomate perita</td>
+            <td> $3.000</td>
+            
+        </tr>
+        <tr>
+            <td>Morron rojo</td>
+            <td> $3.800</td>
+            
+        </tr>
+        <tr>
+            <td>Morron verde</td>
+            <td> $3.500</td>
+        </tr>
+        <tr>
+            <td>Ajo</td>
+            <td> $1.000 c/u</td>
+            
+        </tr>
+        <tr>
+            <td>Cebolla morada</td>
+            <td> $2.500</td>
+            
+        </tr>
+        <tr>
+            <td>Cebolla Blanca</td>
+            <td> $2.500</td>
+            
+        </tr>
+        <tr>
+            <td>Pepino</td>
+            <td> $2.800</td>
+            
+        </tr>
+        <tr>
+            <td>Zapallito</td>
+            <td> $2.800</td>
+            
+        </tr>
+        <tr>
+            <td>Zuchinni</td>
+            <td> $2.800</td>
+            
+        </tr>
+        <tr>
+            <td>Batata</td>
+            <td> $2.000</td>
+            
+        </tr>
+        <tr>
+            <td>Berenjena</td>
+            <td> $2.800</td>
+            
+        </tr>
+        <tr>
+            <td>Boniato</td>
+            <td> $2.500</td>
+            
+        </tr>
+        <tr>
+            <td>Apio</td>
+            <td> $7.000</td>
+            
+        </tr>
+        <tr>
+            <td>Verdeo</td>
+            <td> $2.800</td>
+            
+        </tr>
+        <tr>
+            <td>Lechugas</td>
+            <td> $3.000</td>
+            
+        </tr>
+        <tr>
+            <td>Brocoli</td>
+            <td> $3.000 c/u</td>
+            
+        </tr>
+        <tr>
+            <td>Coliflor</td>
+            <td> $3.000 c/u</td>
+            
+        </tr>
+        <tr>
+            <td>Repollo blanco</td>
+            <td> $1.500</td>
+            
+        </tr>
+        <tr>
+            <td>Repollo morado</td>
+            <td> $2.000</td>
+            
+        </tr>
+        <tr>
+            <td>Rucula</td>
+            <td> $800</td>
+            
+        </tr>
+        <tr>
+            <td>Peregil</td>
+            <td> $6.000</td>
+            
+        </tr>
+        <tr>
+            <td>Achicoria</td>
+            <td> $800 c/u</td>
+            
+        </tr>
+        <tr>
+            <td>Cilantro</td>
+            <td> $1.500 c/u</td>
+            
+        </tr>
+        <tr>
+            <td>Puerro</td>
+            <td> $7.000</td>
+            
+        </tr>
+
+    </table>
+</center>
+</div>
+
+
+<center>
+<a href="mercado.html">volver</a>
+</center>
+  </div>
+ <footer style="background-color: #333; color: white; padding: 20px; margin-top: 40px; text-align: center;">
+  <p>Contacto: autoserviciolily@gmail.com | Tel: (011) 1234-5678</p>
+  <p>
+    <a href="https://www.facebook.com/share/1YBcBCKxv4/" style="margin: 0 10px;">
+      <img src="facebook.png" alt="Facebook" style="height: 24px;">
+    </a>
+    <a href="https://www.instagram.com/_autoserviciolily_?igsh=bXlvZzZqc3Jscmsy" style="margin: 0 10px;">
+      <img src="Instagram_icon.png.webp" alt="Instagram" style="height: 24px;">
+    </a>
+  </p>
+  </p>
+</footer>
+
+<script>
+  function mostrarTabla() {
+    const tabla = document.getElementById("tablaVerduras");
+    if (tabla.style.display === "none") {
+      tabla.style.display = "block";
+    } else {
+      tabla.style.display = "none";
+    }
+  }
+</script>
+
+<script>
+  function enviarWhatsApp() {
+    const seleccion = document.getElementById("verduraSelect").value;
+
+    if (seleccion === "") {
+      alert("Por favor seleccioná una verdura antes de continuar.");
+      return;
+    }
+
+    const mensaje = encodeURIComponent("Hola, quiero consultar por esta verdura: " + seleccion);
+    const numero = "5491123456789"; 
+
+    const url = "https://wa.me/" + numero + "?text=" + mensaje;
+    window.open(url, "_blank");
+  }
+</script>
+
+
+</body>
+</html>

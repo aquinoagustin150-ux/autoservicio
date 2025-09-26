@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prueba</title>
+  <link rel="icon" href="logo del negocio.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --color-primary: #c10000;
+      --color-secondary: #ff5252;
+      --color-light: #fff0f0;
+      --color-dark: #600000;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+      --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .header-container {
+      width: 100%;
+      background-color: var(--color-primary);
+      padding: 1.5rem 0;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header-content img {
+      height: 70px;
+      filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
+    }
+
+    .header-content h1 {
+      color: white;
+      margin: 0;
+      font-size: 2.2rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    /* Barra de navegación verde */
+    nav {
+      width: 100%;
+      background-color: #2e7d32;
+      padding: 0;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    nav a {
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-size: 16px;
+      display: inline-block;
+      transition: var(--transition);
+    }
+
+    nav a:hover {
+      background-color: #1b5e20;
+      transform: translateY(-3px);
+    }
+
+    /* Main content */
+    .main-container {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      max-width: 1200px;
+      margin: 0 auto 3rem auto;
+      padding: 0 1rem;
+    }
+
+    .product-image {
+      flex: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      height: 750px;
+      
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .product-image:hover img {
+      transform: scale(1.02);
+    }
+
+    .product-selection {
+      flex: 1;
+      background-color: var(--color-light);
+      box-shadow: var(--shadow-md);
+      border-radius: 12px;
+      padding: 1.5rem;
+      max-width: 500px;
+    }
+
+    .product-selection h2 {
+      text-align: center;
+      color: var(--color-primary);
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      position: relative;
+    }
+
+    .product-selection h2::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background-color: var(--color-primary);
+    }
+
+    /* Table styles */
+    .product-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .product-table th, 
+    .product-table td {
+      padding: 0.8rem;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .product-table th {
+      background-color: var(--color-primary);
+      color: white;
+      font-weight: 600;
+    }
+
+    .product-table tr:nth-child(even) {
+      background-color: rgba(255, 255, 255, 0.7);
+    }
+
+    .product-table tr:nth-child(odd) {
+      background-color: rgba(255, 255, 255, 0.9);
+    }
+
+    .product-table tr:hover {
+      background-color: rgba(255, 82, 82, 0.1);
+    }
+
+    .product-table input[type="number"] {
+      width: 70px;
+      padding: 0.5rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .product-table input[type="radio"] {
+      transform: scale(1.2);
+      cursor: pointer;
+      margin-right: 5px;
+    }
+
+    .product-table img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .size-option {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin-bottom: 5px;
+    }
+
+    .size-option label {
+      margin-left: 5px;
+      cursor: pointer;
+    }
+
+    /* Button styles */
+    .btn {
+      display: inline-block;
+      background-color: var(--color-primary);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      text-align: center;
+      font-weight: 600;
+      margin: 0.5rem 0;
+      width: 100%;
+      max-width: 200px;
+    }
+
+    .btn:hover {
+      background-color: var(--color-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-secondary {
+      background-color: #c10000;
+    }
+
+    .btn-secondary:hover {
+      background-color: #600000;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    /* Shopping cart result */
+    .cart-result {
+      max-width: 700px;
+      margin: 1rem auto;
+      padding: 1.2rem;
+      font-weight: bold;
+      white-space: pre-line;
+      background-color: var(--color-light);
+      border: 2px solid var(--color-primary);
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(193, 0, 0, 0.1);
+      color: var(--color-dark);
+      font-size: 1rem;
+    }
+
+    /* Footer */
+    .page-footer {
+      max-width: 1200px;
+      margin: 3rem auto 1rem auto;
+      padding: 1rem;
+      text-align: center;
+      color: #555;
+      font-size: 0.9rem;
+      border-top: 1px solid #eee;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .social-links a {
+      color: var(--color-primary);
+      font-size: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      color: var(--color-dark);
+      transform: translateY(-3px);
+    }
+
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.5);
+    }
+
+    .modal-content {
+      background-color: #fefefe;
+      margin: 10% auto;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: var(--shadow-lg);
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      right: 1rem;
+      top: 1rem;
+      color: #aaa;
+      font-size: 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #333;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+
+    .modal-title {
+      margin-bottom: 1.5rem;
+      color: var(--color-primary);
+      text-align: center;
+    }
+
+    .modal-message {
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .main-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .product-image {
+        width: 100%;
+        height: 300px;
+      }
+
+      .product-selection {
+        width: 100%;
+      }
+
+      .header-content h1 {
+        font-size: 1.8rem;
+      }
+
+      .header-content img {
+        height: 50px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-content {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+      }
+
+      .header-content h1 {
+        font-size: 1.5rem;
+      }
+
+      .product-selection h2 {
+        font-size: 1.4rem;
+      }
+
+      .product-table th, 
+      .product-table td {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+      }
+
+      .product-table img {
+        width: 40px;
+        height: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado rojo -->
+  <div class="header-container">
+    <div class="header-content">
+      <img src="coca cola hd.webp" alt="Bebidas">
+      <h1>BEBIDAS REFRESCANTES</h1>
+    </div>
+  </div>
+
+  <!-- Barra de navegación verde -->
+  <nav>
+    <div class="nav-container">
+      <a href="mercado.html">Quieres volver?</a>
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <div class="product-image">
+      <img src="Bebidas.jpg" alt="Variedad de bebidas">
+    </div>
+
+    <div class="product-selection">
+      <h2>Elegí tus bebidas</h2>
+      
+      <table class="product-table">
+        <thead>
+          <tr>
+            <th>Imagen</th>
+            <th>Bebida</th>
+            <th>Tamaños y Precios</th>
+            <th>Cantidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><img src="cocacolapng.webp" alt="Coca Cola"></td>
+            <td>Coca Cola</td>
+            <td>
+              <div class="size-option">
+                <input type="radio" name="Coca_Cola" value="1500" data-nombre="Coca Cola 500 ml" id="Coca_Cola_500">
+                <label for="Coca_Cola_500">500 ml - $1,500</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="Coca_Cola" value="2000" data-nombre="Coca Cola 1 L" id="Coca_Cola_1L">
+                <label for="Coca_Cola_1L">1 L - $2,000</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="Coca_Cola" value="3800" data-nombre="Coca Cola 1.5 L" id="Coca_Cola_1.5L">
+                <label for="Coca_Cola_1.5L">1.5 L - $3,800</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="Coca_Cola" value="4500" data-nombre="Coca Cola 2 L" id="Coca_Cola_2L">
+                <label for="Coca_Cola_2L">2 L - $4,500</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="Coca_Cola" value="5200" data-nombre="Coca Cola 3 L" id="Coca_Cola_3L">
+                <label for="Coca_Cola_3L">3 L - $5,200</label>
+              </div>
+            </td>
+            <td><input type="number" id="Coca_Cola_cant" min="0" value="1"></td>
+          </tr>
+
+          <!-- Resto de las filas de la tabla de bebidas... -->
+          <tr>
+            <td><img src="sprite imagen.png" alt="Sprite"></td>
+            <td>Sprite</td>
+            <td>
+              <div class="size-option">
+                <input type="radio" name="Sprite" value="1500" data-nombre="Sprite 500 ml" id="Sprite_500">
+                <label for="Sprite_500">500 ml - $1,500</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="Sprite" value="2000" data-nombre="Sprite 1 L" id="Sprite_1L">
+                <label for="Sprite_1L">1 L - $2,000</label>
+              </div>
+            </td>
+            <td><input type="number" id="Sprite_cant" min="0" value="1"></td>
+          </tr>
+
+          <tr>
+            <td><img src="fanta_3l.webp" alt="Fanta"></td>
+            <td>Fanta</td>
+            <td>
+              <div class="size-option">
+                <input type="radio" name="Fanta" value="3800" data-nombre="Fanta 1.5 L" id="Fanta_1.5L">
+                <label for="Fanta_1.5L">1.5 L - $3,800</label>
+              </div>
+            </td>
+            <td><input type="number" id="Fanta_cant" min="0" value="1"></td>
+          </tr>
+
+          <tr>
+            <td><img src="Schweppes imagen.png" alt="Schweppes"></td>
+            <td>Schweppes</td>
+            <td>
+              <div class="size-option">
+                <input type="radio" name="Schweppes" value="1500" data-nombre="Schweppes 500 ml" id="Schweppes_500">
+                <label for="Schweppes_500">500 ml - $1,500</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="Schweppes" value="2000" data-nombre="Schweppes 1 L" id="Schweppes_1L">
+                <label for="Schweppes_1L">1 L - $2,000</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="Schweppes" value="3800" data-nombre="Schweppes 1.5 L" id="Schweppes_1.5L">
+                <label for="Schweppes_1.5L">1.5 L - $3,800</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="Schweppes" value="4500" data-nombre="Schweppes 2 L" id="Schweppes_2L">
+                <label for="Schweppes_2L">2 L - $4,500</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="Schweppes" value="5200" data-nombre="Schweppes 3 L" id="Schweppes_3L">
+                <label for="Schweppes_3L">3 L - $5,200</label>
+              </div>
+            </td>
+            <td><input type="number" id="Schweppes_cant" min="0" value="1"></td>
+          </tr>
+
+          <tr>
+            <td><img src="botella de agua.jpg" alt="Agua"></td>
+            <td>Agua</td>
+            <td>
+              <div class="size-option">
+                <input type="radio" name="Agua" value="1000" data-nombre="Agua 500 ml" id="Agua_500">
+                <label for="Agua_500">500 ml - $1,000</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="Agua" value="1500" data-nombre="Agua 1 L" id="Agua_1L">
+                <label for="Agua_1L">1 L - $1,500</label>
+              </div>
+            </td>
+            <td><input type="number" id="Agua_cant" min="0" value="1"></td>
+          </tr>
+
+          <tr>
+            <td><img src="manaos.webp" alt="Manaos"></td>
+            <td>Manaos</td>
+            <td>
+              <div class="size-option">
+                <input type="radio" name="Manaos" value="1500" data-nombre="Manaos 500 ml" id="Manaos_500">
+                <label for="Manaos_500">500 ml - $1,500</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="Manaos" value="2000" data-nombre="Manaos 1 L" id="Manaos_1L">
+                <label for="Manaos_1L">1 L - $2,000</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="Manaos" value="3800" data-nombre="Manaos 1.5 L" id="Manaos_1.5L">
+                <label for="Manaos_1.5L">1.5 L - $3,800</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="Manaos" value="4500" data-nombre="Manaos 2 L" id="Manaos_2L">
+                <label for="Manaos_2L">2 L - $4,500</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="Manaos" value="5200" data-nombre="Manaos 3 L" id="Manaos_3L">
+                <label for="Manaos_3L">3 L - $5,200</label>
+              </div>
+            </td>
+            <td><input type="number" id="Manaos_cant" min="0" value="1"></td>
+          </tr>
+
+          <tr>
+            <td><img src="coca cola zero.png" alt="Coca Cola Zero"></td>
+            <td>Coca Cola Zero</td>
+            <td>
+              <div class="size-option">
+                <input type="radio" name="Coca_Cola_Zero" value="1500" data-nombre="Coca Cola Zero 500 ml" id="Coca_Zero_500">
+                <label for="Coca_Zero_500">500 ml - $1,500</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="Coca_Cola_Zero" value="2000" data-nombre="Coca Cola Zero 1 L" id="Coca_Zero_1L">
+                <label for="Coca_Zero_1L">1 L - $2,000</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="Coca_Cola_Zero" value="3800" data-nombre="Coca Cola Zero 1.5 L" id="Coca_Zero_1.5L">
+                <label for="Coca_Zero_1.5L">1.5 L - $3,800</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="Coca_Cola_Zero" value="4500" data-nombre="Coca Cola Zero 2 L" id="Coca_Zero_2L">
+                <label for="Coca_Zero_2L">2 L - $4,500</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="Coca_Cola_Zero" value="5200" data-nombre="Coca Cola Zero 3 L" id="Coca_Zero_3L">
+                <label for="Coca_Zero_3L">3 L - $5,200</label>
+              </div>
+            </td>
+            <td><input type="number" id="Coca_Cola_Zero_cant" min="0" value="1"></td>
+          </tr>
+
+          <tr>
+            <td><img src="7 up imagen.jpeg" alt="7 Up"></td>
+            <td>7 Up</td>
+            <td>
+              <div class="size-option">
+                <input type="radio" name="7Up" value="1500" data-nombre="7 Up 500 ml" id="7Up_500">
+                <label for="7Up_500">500 ml - $1,500</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="7Up" value="2000" data-nombre="7 Up 1 L" id="7Up_1L">
+                <label for="7Up_1L">1 L - $2,000</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="7Up" value="3800" data-nombre="7 Up 1.5 L" id="7Up_1.5L">
+                <label for="7Up_1.5L">1.5 L - $3,800</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="7Up" value="4500" data-nombre="7 Up 2 L" id="7Up_2L">
+                <label for="7Up_2L">2 L - $4,500</label>
+              </div>
+              <div class="size-option">
+                <input type="radio" name="7Up" value="5200" data-nombre="7 Up 3 L" id="7Up_3L">
+                <label for="7Up_3L">3 L - $5,200</label>
+              </div>
+            </td>
+            <td><input type="number" id="7Up_cant" min="0" value="1"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="btn-group">
+        <button class="btn" onclick="verCarrito()">
+          <i class="fas fa-shopping-cart"></i> Ver Carrito
+        </button>
+        <div id="carritoResultado" class="cart-result"></div>
+        <button class="btn" onclick="enviarPedido()">
+          <i class="fab fa-whatsapp"></i> Enviar por WhatsApp
+        </button>
+        <button class="btn" onclick="mostrarModalGmail()">
+          <i class="fas fa-envelope"></i> Enviar por Gmail
+        </button>
+        <a href="mercado.html" class="btn btn-secondary">
+          <i class="fas fa-arrow-left"></i> Volver
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal de autenticación para Gmail -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="cerrarModal()">&times;</span>
+      <h3 class="modal-title">Iniciar sesión en Gmail</h3>
+      <p id="authMessage" class="modal-message">Por favor, ingresa tus credenciales de Gmail para enviar el mensaje.</p>
+      <div class="form-group">
+        <label for="email">Correo electrónico:</label>
+        <input type="email" id="email" placeholder="tu@email.com">
+      </div>
+      <div class="form-group">
+        <label for="password">Contraseña:</label>
+        <input type="password" id="password" placeholder="Tu contraseña">
+      </div>
+      <button class="btn" onclick="iniciarSesion()">
+        <i class="fas fa-sign-in-alt"></i> Iniciar sesión
+      </button>
+      <p style="text-align: center; margin-top: 1rem;">
+        <a href="contacto.html" style="color: var(--color-primary);">¿No tienes cuenta? Contáctanos</a>
+      </p>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p>Contacto: autoserviciolily@gmail.com | Tel: (011) 1234-5678</p>
+    <div class="social-links">
+      <a href="https://www.facebook.com/share/1YBcBCKxv4/" aria-label="Facebook">
+        <i class="fab fa-facebook"></i>
+      </a>
+      <a href="https://www.instagram.com/_autoserviciolily_?igsh=bXlvZzZqc3Jscmsy" aria-label="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://wa.me/5492984578331" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+    </div>
+    <p>© 2025 Autoservicio Lily - Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    // Variable para controlar el estado de autenticación
+    let autenticado = false;
+    
+    function verCarrito() {
+      const bebidas = [
+        'Coca_Cola', 'Sprite', 'Fanta', 'Schweppes',
+        'Agua', 'Manaos', 'Coca_Cola_Zero', '7Up'
+      ];
+      
+      let mensaje = "🧺 *Carrito de Bebidas:*\n\n";
+      let total = 0;
+      let anySeleccionado = false;
+
+      bebidas.forEach(nombre => {
+        const radio = document.querySelector(`input[name="${nombre}"]:checked`);
+        if (radio) {
+          anySeleccionado = true;
+          const cantidad = parseFloat(document.getElementById(`${nombre}_cant`).value);
+          const precio = parseInt(radio.value);
+          const nombreOpcion = radio.getAttribute('data-nombre');
+          const subtotal = precio * cantidad;
+          total += subtotal;
+          mensaje += `✅ ${nombreOpcion} x ${cantidad} = $${subtotal.toLocaleString()}\n`;
+        }
+      });
+
+      if (!anySeleccionado) {
+        mensaje = "No se seleccionó ninguna bebida.";
+      } else {
+        mensaje += `\n💰 Total: $${total.toLocaleString()}`;
+      }
+      
+      document.getElementById("carritoResultado").innerText = mensaje;
+    }
+
+    function enviarPedido() {
+      const bebidas = [
+        'Coca_Cola', 'Sprite', 'Fanta', 'Schweppes',
+        'Agua', 'Manaos', 'Coca_Cola_Zero', '7Up'
+      ];
+      
+      let mensaje = "Hola! Quiero pedir estas bebidas:\n\n";
+      let total = 0;
+      let anySeleccionado = false;
+
+      bebidas.forEach(nombre => {
+        const radio = document.querySelector(`input[name="${nombre}"]:checked`);
+        if (radio) {
+          anySeleccionado = true;
+          const cantidad = parseFloat(document.getElementById(`${nombre}_cant`).value);
+          const precio = parseInt(radio.value);
+          const nombreOpcion = radio.getAttribute('data-nombre');
+          const subtotal = precio * cantidad;
+          total += subtotal;
+          mensaje += `✅ ${nombreOpcion} x ${cantidad} = $${subtotal.toLocaleString()}\n`;
+        }
+      });
+
+      if (!anySeleccionado) {
+        alert("Por favor, seleccioná al menos una bebida.");
+        return;
+      }
+
+      mensaje += `\n💰 Total: $${total.toLocaleString()}`;
+      const numero = "5492984578331";
+      const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
+    }
+    
+    // Funciones para el envío por Gmail
+    function mostrarModalGmail() {
+      const bebidas = [
+        'Coca_Cola', 'Sprite', 'Fanta', 'Schweppes',
+        'Agua', 'Manaos', 'Coca_Cola_Zero', '7Up'
+      ];
+      
+      let anySeleccionado = false;
+      bebidas.forEach(nombre => {
+        if (document.querySelector(`input[name="${nombre}"]:checked`)) {
+          anySeleccionado = true;
+        }
+      });
+      
+      if (!anySeleccionado) {
+        alert("Por favor, seleccioná al menos una bebida.");
+        return;
+      }
+      
+      if (autenticado) {
+        enviarPorGmail();
+      } else {
+        document.getElementById('authMessage').textContent = "Por favor, ingresa tus credenciales de Gmail para enviar el mensaje.";
+        document.getElementById('authModal').style.display = 'block';
+      }
+    }
+    
+    function cerrarModal() {
+      document.getElementById('authModal').style.display = 'none';
+    }
+    
+    function iniciarSesion() {
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      
+      if (!email || !password) {
+        document.getElementById('authMessage').textContent = "Por favor, completa ambos campos.";
+        return;
+      }
+      
+      // Simulación de autenticación (en un caso real, esto se haría con un servidor)
+      autenticado = true;
+      document.getElementById('authMessage').textContent = "Autenticación exitosa. Redirigiendo...";
+      
+      setTimeout(() => {
+        cerrarModal();
+        enviarPorGmail();
+      }, 1500);
+    }
+    
+    function enviarPorGmail() {
+      const bebidas = [
+        'Coca_Cola', 'Sprite', 'Fanta', 'Schweppes',
+        'Agua', 'Manaos', 'Coca_Cola_Zero', '7Up'
+      ];
+      
+      let mensaje = "Pedido de bebidas:\n\n";
+      let total = 0;
+
+      bebidas.forEach(nombre => {
+        const radio = document.querySelector(`input[name="${nombre}"]:checked`);
+        if (radio) {
+          const cantidad = parseFloat(document.getElementById(`${nombre}_cant`).value);
+          const precio = parseInt(radio.value);
+          const nombreOpcion = radio.getAttribute('data-nombre');
+          const subtotal = precio * cantidad;
+          total += subtotal;
+          mensaje += `- ${nombreOpcion} x ${cantidad} = $${subtotal.toLocaleString()}\n`;
+        }
+      });
+
+      mensaje += `\nTotal: $${total.toLocaleString()}`;
+      
+      // En un caso real, aquí se enviaría el correo usando una API
+      // Esto es solo una simulación
+      alert("Pedido preparado para enviar por Gmail:\n\n" + mensaje + 
+            "\n\n(En una implementación real, esto enviaría el correo electrónico)");
+      
+      // Simulación de redirección a Gmail
+      const email = document.getElementById('email').value || 'tu@email.com';
+      const url = `https://mail.google.com/mail/?view=cm&fs=1&to=autoserviciolily@gmail.com&su=Pedido%20de%20bebidas&body=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank');
+    }
+    
+    // Cerrar el modal si se hace clic fuera de él
+    window.onclick = function(event) {
+      const modal = document.getElementById('authModal');
+      if (event.target == modal) {
+        cerrarModal();
+      }
+    }
+  </script>
+</body>
+</html>
